@@ -1,0 +1,56 @@
+# Configuration
+
+seed: 42
+
+epochs: 100
+train_batch_size: 64
+valid_batch_size: 64
+n_accumulate: 1
+early_stopping_patience: 10
+
+model_name: "tf_efficientnet_b0_ns"
+img_size: 224
+dropout_rate: 0.5
+checkpoint_path: null
+
+learning_rate: 1.0e-4
+weight_decay: 5.0e-3
+
+scheduler: "CosineAnnealingWarmRestarts"
+min_lr: 1.0e-6
+T_max: 500
+T_0: 1000
+
+fold: 0
+n_fold: 5
+
+center_crop_prob: 0.5
+cutmix_prob: 0.5
+cutmix_alpha: 1.0
+label_smoothing: 0.05
+
+work_dir: "/home/yysang/ISIC 2024"
+data_dir: "kaggle/input/isic-2024-challenge"
+output_dir: "outputs"
+
+load_saved_model: false
+saved_model_path: null
+
+lgb_params:
+  objective: "binary"
+  verbosity: -1
+  n_estimators: 200
+  n_jobs: 2
+  boosting_type: "gbdt"
+  reg_alpha: 0.0334
+  reg_lambda: 0.0052
+  learning_rate: 0.0307
+  max_depth: 7
+  num_leaves: 239
+  colsample_bytree: 0.757
+  subsample: 0.794
+  subsample_freq: 4
+  min_child_samples: 29
+  scale_pos_weight: 1.648
+
+sampling_ratio: 0.01
